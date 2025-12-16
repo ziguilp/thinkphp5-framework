@@ -415,7 +415,7 @@ class Request
                 foreach (Config::get('pathinfo_fetch') as $type) {
                     if (!empty($_SERVER[$type])) {
                         $_SERVER['PATH_INFO'] = (0 === strpos($_SERVER[$type], $_SERVER['SCRIPT_NAME'])) ?
-                        substr($_SERVER[$type], strlen($_SERVER['SCRIPT_NAME'])) : $_SERVER[$type];
+                            substr($_SERVER[$type], strlen($_SERVER['SCRIPT_NAME'])) : $_SERVER[$type];
                         break;
                     }
                 }
@@ -1156,7 +1156,7 @@ class Request
                 break;
             // 布尔
             case 'b':
-                $data = (boolean) $data;
+                $data = (bool) $data;
                 break;
             // 字符串
             case 's':
@@ -1308,9 +1308,9 @@ class Request
         $type      = $type ? 1 : 0;
         static $ip = null;
         if (null !== $ip) {
-            return $ip[$type];
+            if (is_array($ip)) return $ip[$type];
+            return $ip;
         }
-
         $httpAgentIp = Config::get('http_agent_ip');
 
         if ($httpAgentIp && isset($_SERVER[$httpAgentIp])) {
@@ -1331,6 +1331,16 @@ class Request
         } elseif (isset($_SERVER['REMOTE_ADDR'])) {
             $ip = $_SERVER['REMOTE_ADDR'];
         }
+
+        // 处理IPv6地址（可能包含端口号或被括号包围）
+        if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) {
+            // 如果是IPv6，移除端口号（如果存在）
+            if (strpos($ip, ']:') !== false) {
+                $ip = substr($ip, 1, strrpos($ip, ':') - 1);
+            }
+            return $ip;
+        }
+
         // IP地址合法验证
         $long = sprintf("%u", ip2long($ip));
         $ip   = $long ? [$ip, $long] : ['0.0.0.0', 0];
