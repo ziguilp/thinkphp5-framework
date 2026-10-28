@@ -1,4 +1,14 @@
 <?php
+/*
+ * @Author        : turbo 664120459@qq.com
+ * @Date          : 2025-12-16 22:22:28
+ * @LastEditors   : turbo 664120459@qq.com
+ * @LastEditTime  : 2025-12-16 22:52:02
+ * @FilePath      : /sykj_server/thinkphp/base.php
+ * @Description   : 
+ * 
+ * Copyright (c) 2025 by ${git_name_email}, All Rights Reserved. 
+ */
 // +----------------------------------------------------------------------
 // | ThinkPHP [ WE CAN DO IT JUST THINK ]
 // +----------------------------------------------------------------------

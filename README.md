@@ -1,12 +1,11 @@
-# ThinkPHP 5.0（FastAdmin 团队长期维护）
+# ThinkPHP 5.0.29
 
 ## 维护原因
+基于FastAdmin维护的5.0.28，Request->ip() 新增对ipv6的支持。
 
-FastAdmin 致力于服务开发者，为开发者节省时间，为了 FastAdmin 开源项目持续发展下去。
+## 原仓库
 
-## 参与开源
-
-[贡献代码](https://doc.fastadmin.net/doc/contributing.html)
+[FastAdmin](https://gitee.com/fastadminnet/framework.git)
 
 
 ## 使用方法
@@ -18,7 +17,7 @@ FastAdmin 致力于服务开发者，为开发者节省时间，为了 FastAdmin
     "repositories": [
         {
             "type": "git",
-            "url": "https://gitee.com/fastadminnet/framework.git"
+            "url": "https://github.com/ziguilp/thinkphp5-framework.git"
         }
     ]
     ```
