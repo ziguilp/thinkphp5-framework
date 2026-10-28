@@ -1332,27 +1332,19 @@ class Request
             $ip = $_SERVER['REMOTE_ADDR'];
         }
 
-        // 处理IPv6地址（可能包含端口号或被括号包围）
+        // 先移除IPv6地址的方括号和可选端口，再校验地址。
+        $ip = (string) $ip;
+        if (preg_match('/^\[([^\]]+)\](?::[0-9]+)?$/D', $ip, $matches)) {
+            $ip = $matches[1];
+        }
         if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) {
-            // 如果是IPv6，移除端口号（如果存在）
-            if (strpos($ip, ']:') !== false) {
-                $ip = substr($ip, 1, strrpos($ip, ':') - 1);
-            }
-            if ($type === 1) {
-                // 返回数字格式
-                $longbin = inet_pton($ip);
-                return $longbin ? $longbin : "0";
-            }
-            return $ip;
-        }
-
-        if ($type === 1) {
-            // 返回数字格式
+            $long = inet_pton($ip);
+        } else {
+            // IPV4
             $long = sprintf("%u", ip2long($ip));
-            return $long ? $long : "0";
         }
-
-        return $ip;
+        $ip   = $long ? [$ip, $long] : ['0.0.0.0', '0'];
+        return $ip[$type];
     }
 
     /**

@@ -333,7 +333,8 @@ class App
             $reflect = new \ReflectionMethod($class, $method[1]);
         } else {
             // 静态方法
-            $reflect = new \ReflectionMethod($method);
+            list($className, $methodName) = explode('::', $method, 2);
+            $reflect = new \ReflectionMethod($className, $methodName);
         }
 
         $args = self::bindParams($reflect, $vars);
@@ -402,7 +403,7 @@ class App
         $name  = $param->getName();
         $reflectionType = $param->getType();
 
-        if ($reflectionType && $reflectionType->isBuiltin() === false) {
+        if ($reflectionType instanceof \ReflectionNamedType && $reflectionType->isBuiltin() === false) {
             $className = $reflectionType->getName();
             $bind      = Request::instance()->$name;
 
@@ -423,7 +424,7 @@ class App
             }
         } elseif (1 == $type && !empty($vars)) {
             $result = array_shift($vars);
-        } elseif (0 == $type && isset($vars[$name])) {
+        } elseif (0 == $type && array_key_exists($name, $vars)) {
             $result = $vars[$name];
         } elseif ($param->isDefaultValueAvailable()) {
             $result = $param->getDefaultValue();

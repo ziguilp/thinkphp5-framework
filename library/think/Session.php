@@ -194,12 +194,8 @@ class Session
     public static function pull($name, $prefix = null)
     {
         $result = self::get($name, $prefix);
-        if ($result) {
-            self::delete($name, $prefix);
-            return $result;
-        } else {
-            return;
-        }
+        self::delete($name, $prefix);
+        return $result;
     }
 
     /**
