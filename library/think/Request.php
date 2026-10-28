@@ -1298,10 +1298,10 @@ class Request
     }
 
     /**
-     * 获取客户端IP地址【支持IPV6】
-     * @param integer $type 返回类型 0 返回IP地址 1 返回IPV4地址数字，IPv6不支持返回数字格式
+     * 获取客户端IP地址【已经支持IPV6】
+     * @param integer $type 返回类型： 默认0=返回字符类型IP地址，1=返回IPV4地址数字格式/IPv6数字格式的二进制16字节
      * @param boolean $adv  是否进行高级模式获取（有可能被伪装）
-     * @return mixed
+     * @return string
      */
     public function ip($type = 0, $adv = true)
     {
@@ -1338,13 +1338,21 @@ class Request
             if (strpos($ip, ']:') !== false) {
                 $ip = substr($ip, 1, strrpos($ip, ':') - 1);
             }
+            if ($type === 1) {
+                // 返回数字格式
+                $longbin = inet_pton($ip);
+                return $longbin ? $longbin : "0";
+            }
             return $ip;
         }
 
-        // IP地址合法验证
-        $long = sprintf("%u", ip2long($ip));
-        $ip   = $long ? [$ip, $long] : ['0.0.0.0', 0];
-        return $ip[$type];
+        if ($type === 1) {
+            // 返回数字格式
+            $long = sprintf("%u", ip2long($ip));
+            return $long ? $long : "0";
+        }
+
+        return $ip;
     }
 
     /**

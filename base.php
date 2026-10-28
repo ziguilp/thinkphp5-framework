@@ -3,8 +3,8 @@
  * @Author        : turbo 664120459@qq.com
  * @Date          : 2025-12-16 22:22:28
  * @LastEditors   : turbo 664120459@qq.com
- * @LastEditTime  : 2025-12-16 22:52:02
- * @FilePath      : /sykj_server/thinkphp/base.php
+ * @LastEditTime  : 2026-10-28 17:10:54
+ * @FilePath      : /thinkphp5-framework/base.php
  * @Description   : 
  * 
  * Copyright (c) 2025 by ${git_name_email}, All Rights Reserved. 
@@ -19,7 +19,7 @@
 // | Author: liu21st <liu21st@gmail.com>
 // +----------------------------------------------------------------------
 
-define('THINK_VERSION', '5.0.29');
+define('THINK_VERSION', '5.0.30');
 define('THINK_START_TIME', microtime(true));
 define('THINK_START_MEM', memory_get_usage());
 define('EXT', '.php');
