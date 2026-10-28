@@ -1,4 +1,14 @@
 <?php
+/*
+ * @Author        : turbo 664120459@qq.com
+ * @Date          : 2026-10-28 18:38:12
+ * @LastEditors   : turbo 664120459@qq.com
+ * @LastEditTime  : 2026-10-28 19:05:50
+ * @FilePath      : /thinkphp5-framework/tests/compatibility.php
+ * @Description   : 
+ * 
+ * Copyright (c) 2026 by ${git_name}, All Rights Reserved. 
+ */
 // Standalone regression checks: php tests/compatibility.php
 error_reporting(E_ALL);
 set_error_handler(function ($severity, $message, $file, $line) {
@@ -40,13 +50,24 @@ foreach (['think\\model\\Pivot', 'think\\session\\driver\\Memcache', 'think\\ses
 
 class CompatibilityAction
 {
-    public static function run($id) { return $id; }
+    public static function run($id)
+    {
+        return $id;
+    }
 }
 expectSame(42, think\App::invokeMethod('CompatibilityAction::run', ['id' => 42]), 'static dispatch');
-expectSame('ok', think\App::invokeFunction(function ($value) { return $value; }, ['value' => 'ok']), 'untyped parameter');
-expectSame(null, think\App::invokeFunction(function (?int $value = 1) { return $value; }, ['value' => null]), 'explicit null');
-expectSame(1, think\App::invokeFunction(function (?int $value = 1) { return $value; }, ['unused' => true]), 'default parameter');
-expectSame(think\Request::instance(), think\App::invokeFunction(function (think\Request $request) { return $request; }, ['unused' => true]), 'class injection');
+expectSame('ok', think\App::invokeFunction(function ($value) {
+    return $value;
+}, ['value' => 'ok']), 'untyped parameter');
+expectSame(null, think\App::invokeFunction(function (?int $value = 1) {
+    return $value;
+}, ['value' => null]), 'explicit null');
+expectSame(1, think\App::invokeFunction(function (?int $value = 1) {
+    return $value;
+}, ['unused' => true]), 'default parameter');
+expectSame(think\Request::instance(), think\App::invokeFunction(function (think\Request $request) {
+    return $request;
+}, ['unused' => true]), 'class injection');
 if (PHP_VERSION_ID >= 80000) {
     $union = eval('return function (int|string|null $value) { return $value; };');
     foreach ([42, 'ok', null] as $value) {
@@ -72,7 +93,7 @@ foreach ([0, false, '', [], null, 'value'] as $value) {
 }
 expectSame(null, think\Session::pull('missing'), 'missing session');
 
-foreach ([['192.0.2.1', '192.0.2.1'], ['0.0.0.0', '0.0.0.0'], ['2001:db8::1', '2001:db8::1'], ['[2001:db8::1]', '2001:db8::1'], ['[2001:db8::1]:8080', '2001:db8::1'], ['invalid', '0.0.0.0']] as $case) {
+foreach ([['192.0.2.1', '192.0.2.1'], ['0.0.0.0', '0.0.0.0'], ['2001:db8::1', '2001:db8::1'], ['[2001:db8::1]', '2001:db8::1'], ['[2001:db8::1]:8080', '2001:db8::1'], ['invalid', '0.0.0.0'], ['240e:423:f00:42:acb0:d856:7255:8b59', '240e:423:f00:42:acb0:d856:7255:8b59']] as $case) {
     foreach ([0, 1] as $first) {
         $process = proc_open([PHP_BINARY, __FILE__, '--ip', $case[0], $case[1], (string) $first], [STDIN, STDOUT, STDERR], $pipes);
         expectSame(0, proc_close($process), 'IP scenario ' . $case[0]);
