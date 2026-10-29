@@ -3,7 +3,7 @@
  * @Author        : turbo 664120459@qq.com
  * @Date          : 2025-12-16 22:22:28
  * @LastEditors   : turbo 664120459@qq.com
- * @LastEditTime  : 2026-10-28 17:10:54
+ * @LastEditTime  : 2026-10-29 20:51:17
  * @FilePath      : /thinkphp5-framework/base.php
  * @Description   : 
  * 
@@ -19,7 +19,7 @@
 // | Author: liu21st <liu21st@gmail.com>
 // +----------------------------------------------------------------------
 
-define('THINK_VERSION', '5.0.30');
+define('THINK_VERSION', '5.0.31');
 define('THINK_START_TIME', microtime(true));
 define('THINK_START_MEM', memory_get_usage());
 define('EXT', '.php');
