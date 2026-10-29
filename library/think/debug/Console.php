@@ -46,7 +46,7 @@ class Console
     {
         $request     = Request::instance();
         $contentType = $response->getHeader('Content-Type');
-        $accept      = $request->header('accept');
+        $accept      = $request->header('accept', '');
         if (strpos($accept, 'application/json') === 0 || $request->isAjax()) {
             return false;
         } elseif (!empty($contentType) && strpos($contentType, 'html') === false) {
@@ -123,8 +123,8 @@ JS;
         $type       = strtolower($type);
         $trace_tabs = array_values($this->config['trace_tabs']);
         $line[]     = ($type == $trace_tabs[0] || '调试' == $type || '错误' == $type)
-        ? "console.group('{$type}');"
-        : "console.groupCollapsed('{$type}');";
+            ? "console.group('{$type}');"
+            : "console.groupCollapsed('{$type}');";
 
         foreach ((array) $msg as $key => $m) {
             switch ($type) {
@@ -156,5 +156,4 @@ JS;
         $line[] = "console.groupEnd();";
         return implode(PHP_EOL, $line);
     }
-
 }
